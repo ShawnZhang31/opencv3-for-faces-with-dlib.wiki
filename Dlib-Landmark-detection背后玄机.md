@@ -1,0 +1,2 @@
+# Dlib Landmark detection背后玄机
+主要说明说明Dlib landmark检测背后使用的机器学习的理论。弄懂这些理论之后就可以自由的定义脸部关键特征点和形状检测器。
