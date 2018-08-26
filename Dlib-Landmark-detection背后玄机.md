@@ -57,3 +57,22 @@ Bagging 是由Bootstrap Aggregating 合成的。
 ### 4.2 Boosting
 Boosting是另外一种集成学习技术，与不同的模型单独训练的Bagging不同， boosting的模型是按照一定的顺序训练的。   
 后面训练的模型在可以前面训练的模型表现不佳的地方表现的更好。这些模型的中每一个都是单薄的，但是一旦把他们组合在一起之后就异常强大，因为在这个序列中后面训练的模型可以修正前面模型的错误。
+### 4.3 Gradient Boosting
+概括的讲，Gradient Boosting就是Bootsing在回归问题上的应用。如下图所示：
+![Gradient Boosting1](https://www.learnopencv.com/wp-content/uploads/2017/12/opcv4face-trainingDataCurve1new.png)
+在这里例子中，训练集由图中的曲线的采样点组成，这些点使用红色圆点表示。     
+这里，我们使用最简单的决策树桩（深度为1的决策树）作为回归器来分析这些数据。最符合上面数据的决策树桩如下图所示：![Gradient Boosting2](https://www.learnopencv.com/wp-content/uploads/2017/12/opcv4face-w3-m4-decisionStamp.png)
+上面的决策树桩的输出用蓝色曲线表示：
+![Gradient Boosting3](https://www.learnopencv.com/wp-content/uploads/2017/12/opcv4face-w3-m4-decisionStampCurve.png)
+由于决策树桩非常简单，智能产生单步功能。
+第一步的回归其所预测的误差被称为**残差(Residual)**。残差是红色曲线的Y值减去蓝色曲线的Y值获得的。
+![Gradient Boosting4](https://www.learnopencv.com/wp-content/uploads/2017/12/opcv4face-w3-m4-residualcurve.png)
+上图中绿色曲线就是第一步中的残差。   
+在第二步的回归器是处理第一步的残差。下图中的红色的点就是第一步的残差。蓝色曲线是第二阶段的回归器。   
+![Gradient Boosting5](https://www.learnopencv.com/wp-content/uploads/2017/12/opcv4face-w3-m4-ResidualCurve2.png)
+如果我们将第一步和第二部的回归器结合在一起，我们就可以获得一个全新的回归器，这个回归器比第一步的回归器更加适合原始的数据曲线。   
+在第三步，我们可以为第二步的残差找一个回归器，然后结合这三个回归器。下图显示了三个回归器结合之后的效果。   
+![Gradient Boosting 6](https://www.learnopencv.com/wp-content/uploads/2017/12/opcv4face-w3-m4-GradientBoostingstep3Curve.png)
+以此类推，当我们进行到第九步的时候，回归器就相当的好了：
+![Gradient Boosting 7](https://www.learnopencv.com/wp-content/uploads/2017/12/opcv4face-w3-m4-GradientStep9.png)
+上面的例子仅仅是一个对Gradient Boosting的简单描述，在显示世界的问题中，我们使用的决策树的层次要比这个深许多。在例子中，我们使用均方差作为损耗函数，并试图将红点和蓝点之间的均方差缩小的最小。在实际问题中，还有多的的损耗函数。而且**学习效率(Learn Rate)**也被用来控制一个回归器加到最终曲线上的误差矫正量。
